@@ -18,6 +18,15 @@ has no film section yet.
 
 Needs node 22, Python 3 with Playwright (Chromium), Pillow, ffmpeg (no libass or freetype needed: captions are PNGs from an HTML page set in Geist).
 
+## Re-voiced cut (house voice)
+
+The Hume voice is retired (licensed for a non-commercial showcase only). The studio's house narrator reads the same nine lines:
+
+    cd ~/projects/studio && op run --env-file=tools/elevenlabs.env.op -- python3 tools/house-voice/read.py LINES.json prototypes/divetwin/film/vo-house --card P04 --yes
+    FILM_VOICE=house ~/projects/studio/tools/render-lock.sh tools/film/make-film.sh
+
+`LINES.json` is `[{"id": "b01", "say": "<film.json line 1>"}, ...]`. With `FILM_VOICE=house` the clock reads `film/vo-house/manifest.json`, the cut is normalised to -14 LUFS (true peak <= -1 dBTP), the end card adds "Narration: Studio Nephele narrator (ElevenLabs)", a WebVTT sidecar is written, and everything goes to `film/out/house-voice/`; `film/out/` and `web/public/film/` are not touched. The voice is slower, so every beat is longer: the picture still follows the voice (the same slow-motion), the cut grows from 69.4 s to about 83 s. Without `FILM_VOICE` the old Hume path works as before.
+
 ## How it is made
 
 - **Narration** (`voice.py`, `film.json`): the studio voice (Hume Octave, the voice id and acting direction of the StillDrawn explorer's films), the nine lines of the script read in ONE batch (989 characters; free tier). `film/vo/*.wav` is git-ignored (a paid read is not repeated: a line whose text, voice and direction are unchanged is never read again); `film/vo/lines.json` (ids, durations) is tracked. It runs under `op run --env-file=$HOME/projects/studio/tools/hume.env.op`, never prints the key, and without `--yes` only prints the character count. A retake of one line: `... voice.py --yes --retake N`. If Hume fails it stops: no other voice, no music.

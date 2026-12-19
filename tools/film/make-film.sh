@@ -4,12 +4,19 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CAP="$ROOT/film/.capture"
 OUT="$ROOT/film/out"
+# FILM_VOICE=house builds the re-voiced cut (film/vo-house, from tools/house-voice/read.py) into film/out/house-voice/ and never touches
+# film/out/ or the page's copy in web/public/film/.
+HOUSE=0; [ "${FILM_VOICE:-}" = "house" ] && { HOUSE=1; OUT="$ROOT/film/out/house-voice"; }
 mkdir -p "$CAP" "$OUT"
 
 # 1. The narration: the nine reads must already exist (film/vo). Reading them is a paid call that needs a decision:
 #    op run --env-file=$HOME/projects/studio/tools/hume.env.op -- python3 tools/film/voice.py --yes
-python3 "$ROOT/tools/film/voice.py" | tee "$CAP/voice-check.txt"
-grep -q "^0 of 9 lines to read" "$CAP/voice-check.txt" || { echo "narration is missing: run tools/film/voice.py --yes under op run (see its header)"; exit 1; }
+if [ "$HOUSE" = 1 ]; then
+  [ -f "$ROOT/film/vo-house/manifest.json" ] || { echo "house narration is missing: read film/vo-house with tools/house-voice/read.py (see tools/film/README.md)"; exit 1; }
+else
+  python3 "$ROOT/tools/film/voice.py" | tee "$CAP/voice-check.txt"
+  grep -q "^0 of 9 lines to read" "$CAP/voice-check.txt" || { echo "narration is missing: run tools/film/voice.py --yes under op run (see its header)"; exit 1; }
+fi
 
 # 2. The page, built against the real clips (/media/ is served from runs/assets by vite/media-dev.ts, preview included)
 [ -d "$ROOT/web/node_modules" ] || npm --prefix "$ROOT/web" ci --no-audit --no-fund
@@ -37,6 +44,9 @@ for A in 16x9 9x16; do
 done
 
 # 5. The page's copy of the 16:9 cut (web/public/film/, tracked): the mp4 as it is, the poster as a high-quality JPEG
+if [ "$HOUSE" = 1 ]; then
+  echo "done: $OUT (the page's copy in web/public/film/ is untouched)"; ls -la "$OUT"; exit 0
+fi
 PUB="$ROOT/web/public/film"
 mkdir -p "$PUB"
 cp "$OUT/divetwin-16x9.mp4" "$PUB/divetwin-16x9.mp4"

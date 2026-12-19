@@ -42,7 +42,7 @@ playwright-report/
 .vercel/
 .taste-skill/
 
-# Film (task 5.1): the cuts and the working files stay local; the narration reads (film/vo/*.wav) are Hume's, kept locally.
+# Film (task 5.1): the cuts and the working files stay local; the narration reads (film/vo/*.wav, the retired Hume voice; film/vo-house/, the house narrator) are kept locally.
 # The page's own copy of the 16:9 cut ships with the build, so it is tracked (the *.mp4 rule above has an exception for it).
 film/out/
 film/.capture/
@@ -52,3 +52,6 @@ film/*.log
 
 # Deploy staging (task 6.2): the build copy and the Vercel project link
 /deploy/
+# The house-voice narration reads (tools/house-voice/read.py): audio stays local, manifest.json is tracked.
+film/vo-house/*.wav
+film/vo-house/*.mp3

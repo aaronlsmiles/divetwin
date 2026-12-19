@@ -20,7 +20,7 @@ The video clips and frames come from **Runway Gen-4.5** (via its API) and **Wan 
 
 ## The film (`web/public/film/`)
 
-`divetwin-16x9.mp4` and its poster are screen captures of the page with generated clips inside them, plus a narration read by Hume (Octave text-to-speech, studio voice, free tier). It is not under the CC licences above (the generated-clip notice applies to what is in it); copyright Aaron Smiles for the capture, edit and narration arrangement.
+`divetwin-16x9.mp4` and its poster are screen captures of the page with generated clips inside them, plus a narration read by the Studio Nephele narrator (ElevenLabs text-to-speech, Creator plan) since 16 Dec 2026; the first cut's Hume reading is retired. It is not under the CC licences above (the generated-clip notice applies to what is in it); copyright Aaron Smiles for the capture, edit and narration arrangement.
 
 ## Fonts
 

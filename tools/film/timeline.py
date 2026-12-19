@@ -3,12 +3,16 @@ shot's picture starts. Shared by capture.py and assemble.py. `python3 tools/film
 
 The voice sets the pace; the picture follows it. Each shot's picture starts 0.4 s before its line.
 """
-import itertools, json, re, subprocess
+import itertools, json, os, re, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = json.loads((ROOT / "tools/film/film.json").read_text())
-VO = ROOT / "film/vo"
+# FILM_VOICE=house reads the studio's house narrator (ElevenLabs, tools/house-voice/read.py into film/vo-house/); the default is the
+# retired Hume read in film/vo/, kept so the live cut can be rebuilt as it was.
+HOUSE = os.environ.get("FILM_VOICE") == "house"
+VO = ROOT / ("film/vo-house" if HOUSE else "film/vo")
+LUFS = -14.0 if HOUSE else -16.0       # integrated loudness the cut is normalised to
 FPS = 24
 LEAD = 1.0                 # picture before the first word
 GAP = 0.8                  # after a read's own trailing silence
@@ -19,6 +23,10 @@ SPLIT = {"16x9": 150, "9x16": 108}   # longest caption chunk, in characters
 
 
 def line_files():
+    if HOUSE:
+        man = json.loads((VO / "manifest.json").read_text())["lines"]
+        assert len(man) == len(CFG["lines"]), "the house read does not match film.json"
+        return [(i, Path(m["file"]).stem, {"text": CFG["lines"][i - 1], "duration": m["duration"]}) for i, m in enumerate(man, 1)]
     log = json.loads((VO / "lines.json").read_text())
     by_line = {v["line"]: (k, v) for k, v in log.items()}
     return [(i, *by_line[i]) for i in range(1, len(CFG["lines"]) + 1)]

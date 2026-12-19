@@ -1,6 +1,6 @@
 # Dive Twin: film script (task 5.2, narration and shot list)
 
-Written 4 Nov 2026 (main session, Opus 5.5 · high). About 80 s, 16:9 and 9:16. Narration: the Hume studio voice (film-audio rule: the studio voice or Aaron's own music, never third-party tracks). Captions burn in from these lines. Every figure is from `runs/assets/clips.json`. Shots are captured from the built page with the deterministic recipe in `web/README.md` (`?clip=…&f=n`, wait for `seeked` on all three videos), on the film's clip: freshwater-basicEnhance · Gen-4.5 · N · 5 s (call 81).
+Written 4 Nov 2026 (main session, Opus 5.5 · high). About 80 s, 16:9 and 9:16. Narration: first the Hume studio voice (retired 16 Dec 2026), now the house narrator (ElevenLabs; see tools/film/README.md). Captions burn in from these lines. Every figure is from `runs/assets/clips.json`. Shots are captured from the built page with the deterministic recipe in `web/README.md` (`?clip=…&f=n`, wait for `seeked` on all three videos), on the film's clip: freshwater-basicEnhance · Gen-4.5 · N · 5 s (call 81).
 
 | # | Time | Picture (page state) | Narration |
 |---|---|---|---|

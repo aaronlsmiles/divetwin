@@ -8,7 +8,7 @@ Picture. Each segment (shots.py) is a stack of stills, one per page frame; a fra
 two (the slow-motion the narration needs: a 5 s clip is stretched to a line of speech). The camera is a crop window over the still,
 eased between keyframes; the crop is resampled once, with Lanczos, straight from the capture's own pixels.
 Sound. The nine reads, each at its line's start, nothing else: the gaps are silence. One linear gain takes the integrated loudness
-to -16 LUFS; a limiter only if the true peak would pass -1.5 dBTP (the AAC re-encode adds a little); the finished file is measured again.
+to timeline.LUFS (-16, or -14 for the house voice); a limiter only if the true peak would pass -1.5 dBTP (the AAC re-encode adds a little); the finished file is measured again.
 """
 import functools, json, math, re, subprocess, sys
 from pathlib import Path
@@ -40,6 +40,9 @@ def run(*a, **k):
 
 
 # ---------------------------------------------------------------- captions and the end card (HTML, shot with Geist)
+CREDIT = "<br>Narration: Studio Nephele narrator (ElevenLabs)" if timeline.HOUSE else ""
+
+
 def html_assets():
     work = cap_dir / "text"
     work.mkdir(exist_ok=True)
@@ -58,7 +61,7 @@ def html_assets():
       #card .by {{ font-size:{32 if aspect == '16x9' else 36}px; color:#b3aa9e; margin:14px 0 0; }}
       #card .disc {{ position:absolute; left:{pad if aspect=='16x9' else 80}px; right:{pad if aspect=='16x9' else 80}px; bottom:{56 if aspect=='16x9' else 90}px; font-size:{22 if aspect == '16x9' else 26}px; line-height:1.4; color:#9c9488; margin:0; }}
     </style><body><div id=band><p id=t></p></div><div id=card><h1>Dive Twin</h1><div class=rule></div><p class=url>divetwin.studionephele.com</p><p class=by>Studio Nephele</p>
-    <p class=disc>{CFG['disclosure']}</p></div>"""
+    <p class=disc>{CFG['disclosure']}{CREDIT}</p></div>"""
     f = work / "text.html"
     f.write_text(page)
     caps = {}
@@ -220,7 +223,7 @@ def main():
     raw = cap_dir / "voice_raw.wav"
     mix_audio(raw)
     i_lufs, tp = measure(raw)
-    gain = -16.0 - i_lufs
+    gain = timeline.LUFS - i_lufs
     af = f"volume={gain:.3f}dB"
     if tp + gain > -1.5:
         af += f",alimiter=limit={10 ** (-1.5 / 20):.4f}:level=disabled"
@@ -247,8 +250,8 @@ def main():
         return measure(mp4)
 
     fi, ftp = mux(norm)
-    if abs(fi + 16.0) > 0.1:   # the stereo down/up-mix and the AAC pass move it a little: one correction, then measure again
-        gain2 = gain + (-16.0 - fi)
+    if abs(fi - timeline.LUFS) > 0.1:   # the stereo down/up-mix and the AAC pass move it a little: one correction, then measure again
+        gain2 = gain + (timeline.LUFS - fi)
         af2 = f"volume={gain2:.3f}dB" + (f",alimiter=limit={10 ** (-1.5 / 20):.4f}:level=disabled" if tp + gain2 > -1.5 else "")
         norm2 = cap_dir / "voice_norm2.wav"
         run("ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af2, "-ar", 48000, "-ac", 1, norm2)
@@ -266,6 +269,9 @@ def main():
         for c in L["captions"]:
             srt.append(f"{k}\n{ts(c['t0'])} --> {ts(c['t1'])}\n{c['text']}\n"); k += 1
     (out_dir / f"{NAME}.srt").write_text("\n".join(srt))
+    if timeline.HOUSE:   # WebVTT beside the SRT: the same cues, a dot for the decimal comma, a header line
+        vtt = [re.sub(r"(\d\d:\d\d:\d\d),(\d{3})", r"\1.\2", cue) for cue in srt]
+        (out_dir / f"{NAME}.vtt").write_text("WEBVTT\n\n" + "\n".join(vtt))
 
 
 main()
