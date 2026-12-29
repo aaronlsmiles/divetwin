@@ -14,7 +14,7 @@ export const CHAPTERS: Chapter[] = [
     title: "What this is",
     band: [
       "Here's what I was poking at.",
-      "I filmed a fish tank with a camera that has two eyes, a little apart, like yours. Seeing from two places at once lets it work out how far away everything is. So I know the tank's true shape.",
+      "I filmed a fish tank with a camera that has two eyes, a little apart, like yours. Seeing from two places at once lets it work out how far away everything is. So it can work out the tank's shape. Not perfectly: the window bends the view.",
       "Then I gave one photo of that tank to a computer program that makes films from a single picture. I asked it to carry on: swim in, or just keep going.",
       "The program never saw the tank. It only had the photo. So its film is a dream of the tank.",
       "One picture shows the real tank. The other shows the dream. Drag the line under them, and both move together.",
@@ -37,7 +37,7 @@ export const CHAPTERS: Chapter[] = [
       "Here's why I care.",
       "Programs like these are sold as ways to make whole worlds, not just pictures. A world has to keep its shape when you move through it.",
       "Most tests only ask whether a film looks good. This one asks whether it keeps a real place's shape. It also shows the frame where it stops.",
-      "The surprise: the dreams didn't fill the tank with things. They opened it up, and made it deeper than it is.",
+      "The surprise: in two of the three dreams that left the tank, it came out deeper than it is. Some dreams also put people and machines in it, which the score leaves out.",
       "There are 35 films here: five recordings, two programs, three kinds of request. Pick any one from the list below.",
     ],
   },
@@ -60,13 +60,13 @@ export const NOTES = {
   ],
   scrubber: [
     "This line is \"D\" over time. Low and flat means the dream still matches the real tank.",
-    "Where it turns gold, \"D\" has gone past 3, and the tank has changed shape.",
+    "Where it turns gold, \"D\" has gone past 3, and the dream’s distances no longer match the tank.",
     "Drag along it, or press play.",
   ],
   plan: [
     "This is the tank from above, like a map. The line is where the dream's camera went.",
     "The far wall is where the real tank ends. When the line turns gold, the dream has stopped being the tank.",
-    "If the line stops early, I lost track of the camera, so I stopped rather than guess.",
+    "If the line stops early, that is as far as I can check. I lost track of the camera there, or it went further than the rebuilt tank can be trusted.",
   ],
   "numbers.scale": [
     "The computer judges distance from a single picture, and it can't tell how big anything is. A toy car and a real car can look the same in a photo.",

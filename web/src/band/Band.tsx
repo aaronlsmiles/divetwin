@@ -18,7 +18,7 @@ export const ANSWER = "A dream can be checked against the real tank frame by fra
  *   departures do let V fall (to 0.54), where tracked actors are taken out of it.
  */
 export function surprises(clips: Clip[]): { lead: string; rest: string }[] {
-  const out = [{ lead: "Dreams open the tank up:", rest: `in every clip past ${D_THRESHOLD}, the invented space reads farther than the real tank.` }];
+  const out = [{ lead: "Two of the three dreams that leave the tank open it up:", rest: "their walls read farther than the real tank’s." }];
   const s = steadyV(clips);
   if (s) out.push({ lead: "Only D sees a dream leave:", rest: `the ${engineName(s.engine)} clips past ${D_THRESHOLD} keep V at ${fmtV(s.v)}; the rebuilt tank still covers the frame.` });
   return out;

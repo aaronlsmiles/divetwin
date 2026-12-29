@@ -11,7 +11,7 @@ export const STATEMENT: string[] = [
   "The real tank beside the dream is rebuilt from that depth and re-seen from where the dream's camera went; grey is where no real camera ever looked.",
 ];
 export const HOW_TO_READ: { term: string; text: string }[] = [
-  { term: "D", text: `how far the dream's depth is from the real tank's, as a multiple of the floor: mono depth's own error on the real tank's frames. ${D_REF} is no worse than mono depth on the real tank; above ${D_THRESHOLD} the tank has changed shape (gold).` },
+  { term: "D", text: `how far the dream's depth is from the real tank's, as a multiple of the floor: mono depth's own error on the real tank's frames. ${D_REF} is no worse than mono depth on the real tank; above ${D_THRESHOLD} the dream’s depth no longer matches the tank (gold).` },
   { term: "V", text: "the share of the frame that the rebuilt tank covers, leaving out any tracked moving object. Where it is below one, part of the frame is unseen by any real camera, or something that moves is in the way." },
   { term: "Departure", text: `the first frame from which D stays above ${D_THRESHOLD} for half a second.` },
   { term: "Unverifiable", text: "no number: the path was lost, or the dream went past the range a recording's rebuilt tank can be trusted for. It is never shown as zero." },

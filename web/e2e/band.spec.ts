@@ -38,7 +38,7 @@ test("the band: the answer, the tally from clips.json and the two surprises, bet
   await expect(counts).toHaveCount(4);
   for (const [i, [, re]] of LABELS.entries()) await expect(counts.nth(i)).toHaveText(re);
   await expect(band.locator(".surprises li")).toHaveText([
-    "Dreams open the tank up: in every clip past 3, the invented space reads farther than the real tank.",
+    "Two of the three dreams that leave the tank open it up: their walls read farther than the real tank’s.",
     "Only D sees a dream leave: the Gen-4.5 clips past 3 keep V at 1.00; the rebuilt tank still covers the frame.",
   ]);
   // in the reading order: the title row, the band, the stage

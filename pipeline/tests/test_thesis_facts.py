@@ -79,8 +79,8 @@ def test_the_counts(doc):
     under = [c for c in clips if c not in dep + spike + ran]
     assert len(clips) == 35 and "made 35 clips under three prompts" in THESIS
     assert len({c["prompt"] for c in clips}) == 3 and len({c["condition"] for c in clips}) == 5
-    assert len(dep) == 3 and "Three of the 35 clips leave the tank" in THESIS
-    assert len(spike) == 2 and "Two more clips spike past 3 without holding it for half a second" in THESIS
+    assert len(dep) == 3 and "Three clips pass the line." in THESIS
+    assert len(spike) == 2 and "Two more clips pass 3 without holding it for half a second" in THESIS
     assert len(under) == 25 and "25 stay under 3 for their whole length" in THESIS
     reasons = sorted(c["unverifiable_reason"] for c in ran)
     assert reasons == ["path lost"] + ["travel cap"] * 4

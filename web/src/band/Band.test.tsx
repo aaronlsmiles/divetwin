@@ -39,7 +39,7 @@ describe("the findings band (hub call 92)", () => {
   it("the two surprises, in the page's technical voice, with the threshold and V taken from the code and the data", () => {
     const s = surprises(doc.clips);
     expect(s.map((x) => `${x.lead} ${x.rest}`)).toEqual([
-      "Dreams open the tank up: in every clip past 3, the invented space reads farther than the real tank.",
+      "Two of the three dreams that leave the tank open it up: their walls read farther than the real tank’s.",
       "Only D sees a dream leave: the Gen-4.5 clips past 3 keep V at 1.00; the rebuilt tank still covers the frame.",
     ]);
     render(<Band clips={doc.clips} onShow={() => {}} />);
@@ -48,7 +48,7 @@ describe("the findings band (hub call 92)", () => {
 
   it("the second surprise is left out when the data no longer bears it out (no engine keeps V at 1.00 past 3)", () => {
     const fallen = doc.clips.map((c) => (c.first_D3 === null ? c : { ...c, verified: c.verified.map((v, i) => (i === 100 ? 0.7 : v)) }));
-    expect(surprises(fallen).map((x) => x.lead)).toEqual(["Dreams open the tank up:"]);
+    expect(surprises(fallen).map((x) => x.lead)).toEqual(["Two of the three dreams that leave the tank open it up:"]);
   });
 
   it("nothing in the band is gold, and nothing is pencil", () => {
