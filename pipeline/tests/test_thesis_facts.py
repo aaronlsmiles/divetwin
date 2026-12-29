@@ -95,7 +95,7 @@ def test_the_clearest_departure(doc):
     assert f == c["first_D3"]
     peak = max((d, k) for k, d in enumerate(c["D"]) if d is not None)
     vmin = min(v for v in c["verified"] if v is not None)
-    assert (f"D passes 3 at frame {f} ({f / c['fps']:.1f} s), {c['path'][f][2]:.0f} su along its path, and peaks at "
+    assert (f"D passes 3 at frame {f} ({f / c['fps']:.1f} s), {c['path'][f][2]:.0f} su into the tank, and peaks at "
             f"{f2(peak[0])} at frame {peak[1]}, while V stays at {f2(vmin)}") in THESIS
 
 
@@ -124,4 +124,4 @@ def test_a_tracked_actor_still_costs_the_tank(doc):
 
 def test_the_floor_on_real_footage(doc):
     med = [r["null_dream_D"]["median"] for r in doc["recordings"].values()]
-    assert f"D sits between {f2(min(med))} and {f2(max(med))} (the median per recording)" in THESIS
+    assert f"the median D per recording runs from {f2(min(med))} to {f2(max(med))}." in THESIS
