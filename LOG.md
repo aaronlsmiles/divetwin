@@ -975,8 +975,9 @@ The headers are now at 847 answered and 895 on a first visit; they were 848 and 
 
 ## The film's words corrected (30 Dec 2026)
 
-Three narration lines said more than the measure does; they were re-read by the house narrator and the film captured again from the corrected page (86.5 s, was 83.3 s).
+Four narration lines said more than the measure does; they were re-read by the house narrator and the film captured again from the corrected page (89.2 s, was 83.3 s).
 
 - "At three, the tank has changed shape" is now "Past three, the dream's depth no longer matches the tank": in one of the three clips past the line, people fill the frame and the depth model rescales its whole picture, and the tank behind them keeps its shape.
+- "Here, just under four seconds in, the far wall opens" is now "Here the far wall opens … By just under four seconds, the measure has flagged it for good": the wall is visibly open from about 2.5 s; 3.7 s is when D passes 3 for good.
 - "Only the depth gives it away" is now "Coverage would never notice": anyone can see the wall open; what misses it is V.
 - "Three leave the tank for good. And the dreams don't fill the tank. They open it up." is now "three pass the line for good. Two open the tank up. In the third, people throw off the depth model's scale."
