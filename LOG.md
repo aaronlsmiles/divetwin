@@ -972,3 +972,11 @@ The headers are now at 847 answered and 895 on a first visit; they were 848 and 
 **Deployed** with `GO_LIVE=yes tools/deploy/deploy-production.sh`; the identifier scan in `stage.sh` passed.
 - `https://divetwin.studionephele.com/` and `/?plain=1` answer 200, and `/media/clips.json` answers 200 as `application/json`. No Range request was sent to `/media/*.json` or `.png`.
 - A fresh Chromium at 1440 and 390, light and dark: the band reads "3 leave the tank for good · 2 spike past 3 · 25 stay under 3 · 5 can't be checked to the end"; all three videos ready (readyState 4); no "could not be loaded" line; the console clean apart from the two allowed notices; the evidence headers at 895 on a first visit at 1440.
+
+## The film's words corrected (30 Dec 2026)
+
+Three narration lines said more than the measure does; they were re-read by the house narrator and the film captured again from the corrected page (86.5 s, was 83.3 s).
+
+- "At three, the tank has changed shape" is now "Past three, the dream's depth no longer matches the tank": in one of the three clips past the line, people fill the frame and the depth model rescales its whole picture, and the tank behind them keeps its shape.
+- "Only the depth gives it away" is now "Coverage would never notice": anyone can see the wall open; what misses it is V.
+- "Three leave the tank for good. And the dreams don't fill the tank. They open it up." is now "three pass the line for good. Two open the tank up. In the third, people throw off the depth model's scale."
